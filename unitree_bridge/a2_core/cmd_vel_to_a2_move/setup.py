@@ -3,7 +3,7 @@ from glob import glob
 
 from setuptools import setup
 
-package_name = 'cmd_vel_to_go2_move'
+package_name = 'cmd_vel_to_a2_move'
 
 setup(
     name=package_name,
@@ -22,13 +22,13 @@ setup(
     maintainer_email='magicgravel@todo.todo',
     description=(
         'Subscribe to /cmd_vel and forward the velocity command '
-        'to the Go2 SportClient::Move API.'
+        'to the A2 SportClient::Move API.'
     ),
     license='MIT',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'cmd_vel_to_go2_move = cmd_vel_to_go2_move.cmd_vel_to_go2_move_node:main',
+            'cmd_vel_to_a2_move = cmd_vel_to_a2_move.cmd_vel_to_a2_move_node:main',
         ],
     },
 )

@@ -1,4 +1,4 @@
-from cmd_vel_to_go2_move.twist_utils import is_zero_twist
+from cmd_vel_to_as2_move.twist_utils import is_zero_twist
 
 
 def test_zero_twist_detects_zeros():

@@ -1,7 +1,7 @@
-# cmd_vel_to_go2_move
+# cmd_vel_to_as2_move
 
-订阅 `/cmd_vel`（`geometry_msgs/msg/Twist`），并将其转换为 Go2 的运动指令，
-调用 `go2_sport_client.SportClient.Move()` 下发到机器人。
+订阅 `/cmd_vel`（`geometry_msgs/msg/Twist`），并将其转换为 As2 的运动指令，
+调用 `as2_sport_client.SportClient.Move()` 下发到机器人。
 
 ## 功能
 
@@ -16,26 +16,26 @@
 ```bash
 cd ~/slam_nav_ws
 source /opt/ros/humble/setup.bash
-colcon build --packages-select unitree_go2 cmd_vel_to_go2_move
+colcon build --packages-select unitree_as2 cmd_vel_to_as2_move
 source install/setup.bash
 ```
 
 ## 运行
 
 ```bash
-ros2 launch cmd_vel_to_go2_move cmd_vel_to_go2_move.launch.py
+ros2 launch cmd_vel_to_as2_move cmd_vel_to_as2_move.launch.py
 ```
 
 或者直接运行节点：
 
 ```bash
-ros2 run cmd_vel_to_go2_move cmd_vel_to_go2_move
+ros2 run cmd_vel_to_as2_move cmd_vel_to_as2_move
 ```
 
 带参数示例：
 
 ```bash
-ros2 run cmd_vel_to_go2_move cmd_vel_to_go2_move --ros-args \
+ros2 run cmd_vel_to_as2_move cmd_vel_to_as2_move --ros-args \
   -p input_topic:=/cmd_vel \
   -p zero_threshold:=0.001 \
   -p stop_on_zero:=true \

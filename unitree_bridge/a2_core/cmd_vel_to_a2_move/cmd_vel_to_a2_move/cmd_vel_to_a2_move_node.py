@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ROS 2 node that forwards /cmd_vel to the Go2 SportClient::Move API.
+"""ROS 2 node that forwards /cmd_vel to the A2 SportClient::Move API.
 
 The node subscribes to a ``geometry_msgs/msg/Twist`` topic (default
 ``/cmd_vel``) and calls ``SportClient.Move(vx, vy, vyaw)`` for every
@@ -11,16 +11,16 @@ import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
 
-from unitree_go2.go2_sport_client import SportClient
+from unitree_a2.a2_sport_client import SportClient
 
-from cmd_vel_to_go2_move.twist_utils import is_zero_twist
+from cmd_vel_to_a2_move.twist_utils import is_zero_twist
 
 
-class CmdVelToGo2MoveNode(Node):
-    """Subscribe to /cmd_vel and drive the Go2 via SportClient."""
+class CmdVelToA2MoveNode(Node):
+    """Subscribe to /cmd_vel and drive the A2 via SportClient."""
 
     def __init__(self):
-        super().__init__('cmd_vel_to_go2_move')
+        super().__init__('cmd_vel_to_a2_move')
 
         self.declare_parameter('input_topic', '/cmd_vel')
         self.declare_parameter('zero_threshold', 0.001)
@@ -50,7 +50,7 @@ class CmdVelToGo2MoveNode(Node):
                 self.cmd_vel_timeout, self._watchdog_callback)
 
         self.get_logger().info(
-            'cmd_vel_to_go2_move started: subscribing {} -> SportClient.Move '
+            'cmd_vel_to_a2_move started: subscribing {} -> SportClient.Move '
             '(stop_on_zero={}, zero_threshold={}, cmd_vel_timeout={}s)'.format(
                 self.input_topic, self.stop_on_zero,
                 self.zero_threshold, self.cmd_vel_timeout))
@@ -88,9 +88,9 @@ class CmdVelToGo2MoveNode(Node):
 
 
 def main(args=None):
-    """Entry point for the cmd_vel_to_go2_move node."""
+    """Entry point for the cmd_vel_to_a2_move node."""
     rclpy.init(args=args)
-    node = CmdVelToGo2MoveNode()
+    node = CmdVelToA2MoveNode()
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>cmd_vel_to_go2_move</name>
+  <name>cmd_vel_to_as2_move</name>
   <version>0.0.0</version>
-  <description>Subscribe to /cmd_vel and forward the velocity command to the Go2 SportClient::Move API.</description>
+  <description>Subscribe to /cmd_vel and forward the velocity command to the As2 SportClient::Move API.</description>
   <maintainer email="magicgravel@todo.todo">magicgravel</maintainer>
   <license>MIT</license>
 
@@ -11,7 +11,7 @@
 
   <depend>rclpy</depend>
   <depend>geometry_msgs</depend>
-  <depend>unitree_go2</depend>
+  <depend>unitree_as2</depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
 

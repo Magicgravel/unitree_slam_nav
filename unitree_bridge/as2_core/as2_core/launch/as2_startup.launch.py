@@ -17,6 +17,25 @@ def generate_launch_description():
 
     # 设置配置文件路径
     rviz_config_path = os.path.join(as2_core_dir, 'rviz', 'default.rviz')
+    
+    # 发布 base_link -> lidar
+    static_transform_publisher_node = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        name='base_link_to_lidar',
+        output='screen',
+        arguments=[
+            '--x', '0.276663',
+            '--y', '0.0',
+            '--z', '0.078863',
+            '--qx', '0.046844',
+            '--qy', '0.704507',
+            '--qz', '-0.043558',
+            '--qw', '0.706867',
+            '--frame-id', 'base_link',
+            '--child-frame-id', 'jt128_lidar'
+        ],
+    )
 
     # 启动点云处理节点
     pointcloud_process_launch = IncludeLaunchDescription(
@@ -58,6 +77,7 @@ def generate_launch_description():
         output='screen'
     )
 
+    ld.add_action(static_transform_publisher_node)
     ld.add_action(pointcloud_process_launch)
     ld.add_action(sportmodestate_to_odom_launch)
     ld.add_action(cmd_vel_to_as2_move_launch)

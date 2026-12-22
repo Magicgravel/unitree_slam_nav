@@ -27,10 +27,10 @@ def generate_launch_description():
         description='Stop the robot after this many seconds without cmd_vel',
     )
 
-    cmd_vel_to_go2_move_node = Node(
-        package='cmd_vel_to_go2_move',
-        executable='cmd_vel_to_go2_move',
-        name='cmd_vel_to_go2_move',
+    cmd_vel_to_a2_move_node = Node(
+        package='cmd_vel_to_a2_move',
+        executable='cmd_vel_to_a2_move',
+        name='cmd_vel_to_a2_move',
         output='screen',
         parameters=[{
             'input_topic': LaunchConfiguration('cmd_vel_input_topic'),
@@ -48,5 +48,5 @@ def generate_launch_description():
         zero_threshold_arg,
         stop_on_zero_arg,
         cmd_vel_timeout_arg,
-        cmd_vel_to_go2_move_node,
+        cmd_vel_to_a2_move_node,
     ])

@@ -1,1 +1,1 @@
-"""Command velocity translation utilities for Unitree Go2."""
+"""Command velocity translation utilities for Unitree As2."""
