@@ -66,7 +66,11 @@ class SportmodestateToOdomNode(Node):
             durability=DurabilityPolicy.VOLATILE,
         )
         self.publisher = self.create_publisher(
-            Odometry, self.output_topic, publisher_qos)
+            Odometry,
+            self.output_topic,
+            5,
+            # publisher_qos,
+        )
 
         # The Unitree bridge publishes /sportmodestate with RELIABLE QoS,
         # so the subscription must be RELIABLE to receive it.
@@ -80,7 +84,8 @@ class SportmodestateToOdomNode(Node):
             SportModeState,
             self.input_topic,
             self._state_callback,
-            subscriber_qos,
+            5,
+            # subscriber_qos,
         )
 
         self.tf_broadcaster = (

@@ -34,7 +34,7 @@ def generate_launch_description():
     )
     min_height_arg = DeclareLaunchArgument(
         'min_height',
-        default_value='0.2',
+        default_value='0.25',
         description='Minimum z value (in frame_id) to keep',
     )
     max_height_arg = DeclareLaunchArgument(

@@ -27,7 +27,6 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'video_stream_node = go2_core.video_stream_node:main',
         ],
     },
 )
